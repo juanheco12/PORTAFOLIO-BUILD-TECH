@@ -58,7 +58,8 @@ export default function Packages() {
     <section id="planes" className="px-6 py-24">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl font-extrabold">
+          <span className="eyebrow eyebrow-center">Planes</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
             Planes <span className="text-gradient">a tu medida</span>
           </h2>
           <p className="mt-4 text-white/60">
@@ -73,7 +74,7 @@ export default function Packages() {
               key={plan.name}
               className={`card-glow rounded-2xl p-7 flex flex-col ${
                 plan.highlight
-                  ? "bg-cyan/[0.06] border-cyan/40 md:-translate-y-3"
+                  ? "bg-cyan/[0.06] border-cyan/40 md:-my-3"
                   : "bg-white/[0.03]"
               }`}
             >

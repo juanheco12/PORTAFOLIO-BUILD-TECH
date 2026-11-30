@@ -40,7 +40,8 @@ export default function WhyMe() {
     <section id="por-que" className="px-6 py-24">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl font-extrabold">
+          <span className="eyebrow eyebrow-center">Diferenciales</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
             Por qué <span className="text-gradient">trabajar conmigo</span>
           </h2>
           <p className="mt-4 text-white/60">

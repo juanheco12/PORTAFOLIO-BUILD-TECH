@@ -73,7 +73,8 @@ export default function FAQ() {
     <section id="faq" className="px-6 py-24">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-extrabold">
+          <span className="eyebrow eyebrow-center">FAQ</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
             Preguntas <span className="text-gradient">frecuentes</span>
           </h2>
           <p className="mt-4 text-white/60">

@@ -26,8 +26,8 @@ export default function About() {
     <section id="sobre-mi" className="px-6 py-24">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <span className="text-sm font-medium text-cyan">Sobre mí</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold leading-tight">
+          <span className="eyebrow">Sobre mí</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
             Donde la ingeniería se encuentra con{" "}
             <span className="text-gradient">problemas reales</span>
           </h2>

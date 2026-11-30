@@ -46,7 +46,8 @@ export default function Contact() {
     <section id="contacto" className="px-6 py-24">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold">
+          <span className="eyebrow eyebrow-center">Contacto</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
             ¿Tienes un proyecto en mente?
           </h2>
           <p className="mt-4 text-white/70">
