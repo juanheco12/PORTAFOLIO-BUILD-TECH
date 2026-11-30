@@ -1,12 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [prefilled, setPrefilled] = useState(false);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let focusTimer: ReturnType<typeof setTimeout>;
+    const onPrefill = (e: Event) => {
+      const message = (e as CustomEvent<string>).detail;
+      if (messageRef.current) messageRef.current.value = message;
+      setPrefilled(true);
+      setStatus("idle");
+      // Wait for the smooth scroll so focusing doesn't jump the page.
+      focusTimer = setTimeout(() => emailRef.current?.focus({ preventScroll: true }), 800);
+    };
+    window.addEventListener("prefill-contact", onPrefill);
+    return () => {
+      window.removeEventListener("prefill-contact", onPrefill);
+      clearTimeout(focusTimer);
+    };
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,6 +55,7 @@ export default function Contact() {
       }
 
       setStatus("success");
+      setPrefilled(false);
       form.reset();
     } catch (err) {
       setStatus("error");
@@ -46,7 +67,8 @@ export default function Contact() {
     <section id="contacto" className="px-6 py-24">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold">
+          <span className="eyebrow eyebrow-center">Contacto</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
             ¿Tienes un proyecto en mente?
           </h2>
           <p className="mt-4 text-white/70">
@@ -58,6 +80,14 @@ export default function Contact() {
           onSubmit={handleSubmit}
           className="card-glow rounded-2xl bg-white/[0.03] p-8 space-y-5"
         >
+          {prefilled && (
+            <p className="flex items-start gap-2 rounded-xl border border-verde/30 bg-verde/10 px-4 py-3 text-sm text-verde">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              Dejé listo tu mensaje con los datos de la calculadora. Solo agrega tu correo y envíalo.
+            </p>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor="nombre" className="block text-sm font-medium text-white/70 mb-2">
@@ -90,6 +120,7 @@ export default function Contact() {
               Correo <span className="text-red-400">*</span>
             </label>
             <input
+              ref={emailRef}
               id="correo"
               name="correo"
               type="email"
@@ -117,6 +148,7 @@ export default function Contact() {
               Mensaje <span className="text-red-400">*</span>
             </label>
             <textarea
+              ref={messageRef}
               id="mensaje"
               name="mensaje"
               required

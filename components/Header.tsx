@@ -1,23 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Calculadora", href: "#calculadora" },
   { label: "Proyectos", href: "#proyectos" },
+  { label: "Sobre mí", href: "#sobre-mi" },
   { label: "Servicios", href: "#servicios" },
   { label: "Planes", href: "#planes" },
   { label: "FAQ", href: "#faq" },
-  { label: "Contacto", href: "#contacto" },
 ];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -86,7 +94,7 @@ export default function Header() {
 
       <div
         className={`md:hidden overflow-hidden transition-[max-height] duration-300 ${
-          menuOpen ? "max-h-80" : "max-h-0"
+          menuOpen ? "max-h-[28rem]" : "max-h-0"
         }`}
       >
         <ul
@@ -117,6 +125,13 @@ export default function Header() {
           </li>
         </ul>
       </div>
+
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-cyan via-azul to-verde"
+        style={{ transform: "scaleX(0)" }}
+      />
     </header>
   );
 }
