@@ -34,8 +34,13 @@ const config: Config = {
         breathe: "breathe 3.5s ease-in-out infinite",
         "spin-slow": "spin 48s linear infinite",
         "spin-slower": "spin 80s linear infinite reverse",
+        marquee: "marquee 38s linear infinite",
       },
       keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
         scan: {
           "0%": { transform: "translateX(-40px)" },
           "100%": { transform: "translateX(40px)" },
